@@ -1,0 +1,40 @@
+# Веса и тяжёлые артефакты — через LFS или Releases, не в обычный git
+*.gguf
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+
+# Секреты и локальные конфиги
+.env
+.env.*
+*.key
+*.pem
+n2.key
+panel-password.txt
+**/credentials*
+**/secrets*
+.git-credentials
+
+# Служебное
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+*.bak
+*.bak-*
+*.orig
+*.rej
+*.swp
+.DS_Store
+
+# Локальные данные прогонов, которые не должны попадать в репозиторий
+/tmp/
+*.done
+*.outer

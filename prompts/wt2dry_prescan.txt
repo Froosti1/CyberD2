@@ -1,0 +1,51 @@
+target https://wondertech.ua  host wondertech.ua
+home   200  224603 B  server=cloudflare
+http->https {'status': 200, 'location': ''}
+sec headers present: -   missing: ['strict-transport-security', 'content-security-policy', 'x-frame-options', 'x-content-type-options', 'referrer-policy', 'permissions-policy']
+tls    tls1.0=OK  tls1.1=OK  tls1.2=OK  tls1.3=OK
+paths  .git/config=404  .env=404  backup.zip=404  admin=404  login=200  robots.txt=200  sitemap.xml=200  server-status=403  .well-known/security.txt=404  web.config=404  phpinfo.php=404  debug=404
+methods {'OPTIONS': 200, 'TRACE': 405, 'PUT': 200, 'DELETE': 200}
+forms 3 inputs 23 ext_hosts 22 no_sri 7
+FINDINGS 8
+  [medium] no_https_redirect: HTTP не перенаправляет на HTTPS
+      note: HTTP вернул 200, Location=''
+      evidence_url: http://wondertech.ua/
+  [low] missing_hsts: Отсутствует HSTS (Strict-Transport-Security)
+      note: Заголовок strict-transport-security отсутствует в ответе
+      evidence_url: https://wondertech.ua/
+  [low] missing_headers: Отсутствуют заголовки защиты (CSP/X-Frame-Options/X-Content-Type-Options)
+      note: Отсутствуют: content-security-policy, permissions-policy, referrer-policy, strict-transport-security, x-content-type-options, x-frame-options
+      evidence_url: https://wondertech.ua/
+  [medium] legacy_tls: Принимаются устаревшие версии TLS: tls1.0, tls1.1
+      note: Handshake прошёл: tls1.0=ECDHE-ECDSA-AES128-SHA; tls1.1=ECDHE-ECDSA-AES128-SHA; cipher(s): ECDHE-ECDSA-AES128-SHA
+      evidence_url: https://wondertech.ua/
+  [info] exposed_login: Доступен служебный путь /login (200)
+      note: HTTP 200, 73250 Б
+      evidence_url: https://wondertech.ua/login
+  [info] exposed_sitemap_xml: Доступен служебный путь /sitemap.xml (200)
+      note: HTTP 200, 177708 Б
+      evidence_url: https://wondertech.ua/sitemap.xml
+  [info] exposed_server-status: Доступен служебный путь /server-status (403)
+      note: HTTP 403, 278 Б
+      evidence_url: https://wondertech.ua/server-status
+  [info] missing_sri: Внешние скрипты без Subresource Integrity
+      note: Без integrity: https://wondertech.ua/components/com_jshopping/js/daydeal.js?bb68a9, https://wondertech.ua/modules/mod_jshopping_compare/assets/js/compare_ajax.js?bb68a9, https://wondertech.ua/modules/mod_jshopping_cart_wl_ajax/assets/js/ajax.js?bb68a9, https://wondertech.ua/components/com_jshopping/js/functions.js?bb68a9, https://wondertech.ua/media/mod_jshopping_searchajax/js/script.js
+      evidence_url: https://wondertech.ua/
+REGISTRATION_PAYLOAD (один вызов report_vulnerability на элемент):
+[
+  {
+    "title": "HTTP не перенаправляет на HTTPS",
+    "description": "HTTP вернул 200, Location=''. Хост: wondertech.ua.",
+    "severity": "medium",
+    "cvss_score": 5.3,
+    "cwe_id": "CWE-319",
+    "poc": "См. evidence_url: http://wondertech.ua/",
+    "evidence_request_ids": [
+      "req_240bab5e700148gkOrJn3pTMpT"
+    ],
+    "steps_to_reproduce": [
+      "Выполнить запрос http://wondertech.ua/",
+      "Проверить: HTTP вернул 200, Location=''"
+    ]
+  }
+]

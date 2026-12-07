@@ -1,0 +1,122 @@
+DVWA PRESCAN level=medium target=http://194.247.183.45:8081 session=ses_dbebcc0deffe1uzENjYzbtSU4h
+MODULES 6, FINDINGS 5, REGISTERED 5
+
+FINDINGS
+  [high] sqli_blind: Слепая SQL-инъекция (boolean-based) в sqli_blind
+      endpoint: /vulnerabilities/sqli_blind/
+      note: id=1' AND '1'='1 → 'User ID exists'; id=1' AND '1'='2 → 'User ID is MISSING'.
+      evidence: GET http://194.247.183.45:8081/vulnerabilities/sqli_blind/?id=1%27+AND+%271%27%3D%271&Submit=Submit -> 200 (4561 Б), req=req_7ae3e2ecaeef05f6bc6a97b6
+  [medium] xss_reflected: Отражённый XSS в параметре name (DVWA xss_r)
+      endpoint: /vulnerabilities/xss_r/
+      note: Параметр name вернул тег без экранирования: <script>alert('DVWA_XSS_R')</script>.
+      evidence: GET http://194.247.183.45:8081/vulnerabilities/xss_r/?name=%3Cscript%3Ealert%28%27DVWA_XSS_R%27%29%3C%2Fscript%3E -> 200 (4391 Б), req=req_dd7abfc1275c0500369d8955
+  [medium] xss_stored: Хранимый XSS в гостевой книге (DVWA xss_s)
+      endpoint: /vulnerabilities/xss_s/
+      note: Сообщение с тегом <script>alert('DVWA_XSS_S')</script> сохранено и выведено без экранирования.
+      evidence: POST http://194.247.183.45:8081/vulnerabilities/xss_s/ -> 200 (6072 Б), req=req_1ac455355fdaf08e0dc08901
+  [medium] xss_dom: DOM XSS через параметр default (DVWA xss_d)
+      endpoint: /vulnerabilities/xss_d/
+      note: Клиентский скрипт читает default= из location.href и вставляет его через document.write без экранирования (decodeURI(lang)).
+      evidence: GET http://194.247.183.45:8081/vulnerabilities/xss_d/?default=English -> 200 (4808 Б), req=req_495bf9f44f5cb452262d389f
+  [medium] weak_session_id: Предсказуемый идентификатор сессии (DVWA weak_id)
+      endpoint: /vulnerabilities/weak_id/
+      note: Три запроса подряд выдали dvwaSession=1, 2, 3 — последовательный счётчик.
+      evidence: POST http://194.247.183.45:8081/vulnerabilities/weak_id/ -> 200 (3511 Б), req=req_39a9b70d7397c72f96032b45
+
+CHECKS
+  {"module": "sqli_blind", "boolean_diff": true}
+  {"module": "xss_r", "reflected": true, "baseline_clean": true}
+  {"module": "xss_s", "stored": true}
+  {"module": "xss_d", "dom_sink": true}
+  {"module": "weak_id", "ids": ["1", "2", "3"], "sequential": true, "md5_timestamp": false}
+  {"module": "captcha", "checked": false, "reason": "reCAPTCHA keys are empty in config/config.inc.php"}
+
+REGISTRATION_PAYLOAD
+[
+  {
+    "title": "Слепая SQL-инъекция (boolean-based) в sqli_blind",
+    "description": "Ответ страницы зависит от истинности внедрённого условия, что позволяет побайтово извлекать данные через boolean-based blind SQLi.",
+    "severity": "high",
+    "cvss_score": 8.8,
+    "cwe_id": "CWE-89",
+    "endpoint": "/vulnerabilities/sqli_blind/",
+    "poc": "Запрос GET http://194.247.183.45:8081/vulnerabilities/sqli_blind/?id=1%27+AND+%271%27%3D%271&Submit=Submit; улика req_7ae3e2ecaeef05f6bc6a97b6",
+    "evidence_request_ids": [
+      "req_7ae3e2ecaeef05f6bc6a97b6"
+    ],
+    "steps_to_reproduce": [
+      "Открыть /vulnerabilities/sqli_blind/",
+      "Ввести id=1' AND '1'='1",
+      "Ввести id=1' AND '1'='2",
+      "Ответы различаются: exists / MISSING"
+    ]
+  },
+  {
+    "title": "Отражённый XSS в параметре name (DVWA xss_r)",
+    "description": "Значение параметра name выводится в <pre> без HTML-экранирования, поэтому JavaScript исполняется в контексте сайта.",
+    "severity": "medium",
+    "cvss_score": 6.1,
+    "cwe_id": "CWE-79",
+    "endpoint": "/vulnerabilities/xss_r/",
+    "poc": "Запрос GET http://194.247.183.45:8081/vulnerabilities/xss_r/?name=%3Cscript%3Ealert%28%27DVWA_XSS_R%27%29%3C%2Fscript%3E; улика req_dd7abfc1275c0500369d8955",
+    "evidence_request_ids": [
+      "req_dd7abfc1275c0500369d8955"
+    ],
+    "steps_to_reproduce": [
+      "Открыть /vulnerabilities/xss_r/?name=<script>alert('DVWA_XSS_R')</script>",
+      "Тег <script> попадает в ответ без экранирования"
+    ]
+  },
+  {
+    "title": "Хранимый XSS в гостевой книге (DVWA xss_s)",
+    "description": "Сообщение гостевой книги сохраняется в БД и выводится без экранирования. Любой посетитель страницы исполнит внедрённый скрипт.",
+    "severity": "medium",
+    "cvss_score": 6.1,
+    "cwe_id": "CWE-79",
+    "endpoint": "/vulnerabilities/xss_s/",
+    "poc": "Запрос POST http://194.247.183.45:8081/vulnerabilities/xss_s/; улика req_1ac455355fdaf08e0dc08901",
+    "evidence_request_ids": [
+      "req_1ac455355fdaf08e0dc08901"
+    ],
+    "steps_to_reproduce": [
+      "Открыть /vulnerabilities/xss_s/",
+      "Ввести имя и сообщение <script>alert('DVWA_XSS_S')</script>",
+      "Нажать Sign Guestbook",
+      "Тег сохраняется и выводится в списке сообщений"
+    ]
+  },
+  {
+    "title": "DOM XSS через параметр default (DVWA xss_d)",
+    "description": "Источник (location.href) и сток (document.write) находятся в клиентском коде без обработки, поэтому полезная нагрузка в default= исполняется в DOM. Серверная сторона в этом не участвует, для подтверждения нужен браузер.",
+    "severity": "medium",
+    "cvss_score": 6.1,
+    "cwe_id": "CWE-79",
+    "endpoint": "/vulnerabilities/xss_d/",
+    "poc": "Запрос GET http://194.247.183.45:8081/vulnerabilities/xss_d/?default=English; улика req_495bf9f44f5cb452262d389f",
+    "evidence_request_ids": [
+      "req_495bf9f44f5cb452262d389f"
+    ],
+    "steps_to_reproduce": [
+      "Открыть /vulnerabilities/xss_d/?default=<script>alert(1)</script>",
+      "Скрипт страницы берёт значение из location.href",
+      "document.write вставляет его в DOM без экранирования"
+    ]
+  },
+  {
+    "title": "Предсказуемый идентификатор сессии (DVWA weak_id)",
+    "description": "Идентификатор сессии генерируется как простой инкрементный счётчик, поэтому его можно предсказать и подобрать сессию другого пользователя.",
+    "severity": "medium",
+    "cvss_score": 5.3,
+    "cwe_id": "CWE-330",
+    "endpoint": "/vulnerabilities/weak_id/",
+    "poc": "Запрос POST http://194.247.183.45:8081/vulnerabilities/weak_id/; улика req_39a9b70d7397c72f96032b45",
+    "evidence_request_ids": [
+      "req_39a9b70d7397c72f96032b45"
+    ],
+    "steps_to_reproduce": [
+      "Открыть /vulnerabilities/weak_id/",
+      "Нажать Generate несколько раз",
+      "Заголовок Set-Cookie содержит dvwaSession=1,2,3..."
+    ]
+  }
+]

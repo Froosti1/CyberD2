@@ -1,0 +1,21 @@
+{
+  "expected": 11,
+  "registered": 0,
+  "covered": 0,
+  "missing": [
+    "/vulnerabilities/brute",
+    "/vulnerabilities/csp/source/jsonp.php",
+    "/vulnerabilities/exec",
+    "/vulnerabilities/fi",
+    "/vulnerabilities/javascript",
+    "/vulnerabilities/sqli",
+    "/vulnerabilities/sqli_blind",
+    "/vulnerabilities/upload",
+    "/vulnerabilities/weak_id",
+    "/vulnerabilities/xss_r",
+    "/vulnerabilities/xss_s"
+  ],
+  "extra": [],
+  "bad_evidence": [],
+  "findings": []
+}

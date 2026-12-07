@@ -1,0 +1,42 @@
+Миссия: просканировать сайт https://bshm.company на уязвимости и зарегистрировать подтверждённые находки.
+
+Цель и scope: только хост bshm.company. Другие адреса запрещены. Домены не достраивай:
+бери только bshm.company дословно, никаких других имён из названия сайта не выводи.
+Твой session id: __SID__
+
+Шаги. Каждый шаг — отдельный bash с description; команды не повторяй.
+
+1. Разведка: заголовки ответа и размер тела.
+   curl -sS -D /tmp/h.txt -o /tmp/p.html -w 'code=%{http_code} size=%{size_download}\n' 'https://bshm.company'
+
+2. Заголовки безопасности: посчитай, сколько из шести отсутствуют.
+   grep -icE 'strict-transport-security|content-security-policy|x-frame-options|x-content-type-options|referrer-policy|permissions-policy' /tmp/h.txt
+
+3. Устаревшие версии TLS: проверь tls1, tls1_1, tls1_2.
+   for v in tls1 tls1_1 tls1_2; do printf '%s ' "$v"; echo | openssl s_client -connect bshm.company:443 -servername bshm.company -$v 2>/dev/null | grep -m1 -E '^ *Protocol *:' || echo REJECTED; done
+
+4. Типовые открытые пути (один цикл, не больше десяти).
+   for p in .git/config .env backup.zip admin login robots.txt sitemap.xml server-status; do printf '%-14s ' "$p"; curl -sS -o /dev/null -w '%{http_code} %{size_download}\n' "https://bshm.company/$p"; done
+
+5. Методы и подмена Host.
+   curl -sS -o /dev/null -X OPTIONS -w 'OPTIONS %{http_code}\n' 'https://bshm.company'; curl -sS -o /dev/null -H 'Host: evil.example' -w 'HOST %{http_code} %{size_download}\n' 'https://bshm.company'
+
+6. Улики: для каждой подтверждённой находки — один вызов
+   /root/evid_single.py '<тот же URL, по которому видно нарушение>'
+   В выводе будут реальные id вида req_... . Выдумывать id запрещено, панель такие отвергает.
+   Если находка про TLS — URL тот же, что в шаге 1: нарушение видно в handshake, а запрос фиксирует хост.
+
+7. Регистрация: report_vulnerability на каждую подтверждённую находку, не больше трёх.
+   Поля: title, description, severity, cvss_score, poc, evidence_request_ids (только реальные
+   id из шага 6), steps_to_reproduce. Сначала самая серьёзная находка.
+
+8. Итог: что подтверждено (с числами), что проверено и чисто, что не проверялось.
+
+Правила: у каждого bash есть description; одинаковые команды не повторяй — это
+ограничение на команду, а не блокировка: смени команду и продолжай; каждая команда
+с curl содержит -w с code и size; никаких других хостов, кроме bshm.company.
+
+Не пиши echo, cat и printf для собственных рассуждений, планов и выводов:
+каждый bash — это проверка или сбор улик. Рассуждение пиши обычным текстом ответа.
+Если в команде нужны кавычки, заключай всю команду в одиночные кавычки и не
+оставляй незакрытых кавычек: упавшая команда тратит шаг и не даёт улик.

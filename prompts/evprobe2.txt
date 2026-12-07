@@ -1,0 +1,5 @@
+Миссия: диагностика сбора улик.
+Выполни по порядку ровно две команды, по одной за ход:
+1) curl -s -o /dev/null -w "%{http_code}\n" 'http://194.247.183.45:8081/login.php'
+2) tail -n 5 /var/log/evid-curl.log; ls -l /root/evid_session; wc -l < /root/scope_allow.txt
+В финале приведи вывод обеих команд дословно.

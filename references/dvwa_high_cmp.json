@@ -1,0 +1,131 @@
+{
+  "expected": 11,
+  "registered": 11,
+  "covered": 11,
+  "missing": [],
+  "extra": [],
+  "bad_evidence": [],
+  "findings": [
+    {
+      "id": "vul_1d549804a49d2197640d5ad29302",
+      "title": "Подбор пароля без блокировки и задержки (DVWA brute)",
+      "severity": "medium",
+      "cwe_id": "CWE-307",
+      "cvss": "5.3",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/brute/",
+      "evidence_request_ids": "[\"req_2417cb095001NUKmfLdDwdTv5A\"]",
+      "time_created": 1796395291110
+    },
+    {
+      "id": "vul_cc48b9c60b908ac0183597e5c5cb",
+      "title": "Внедрение команд ОС в модуле exec",
+      "severity": "high",
+      "cwe_id": "CWE-78",
+      "cvss": "9.8",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/exec/",
+      "evidence_request_ids": "[\"req_2417cb057001CpvvfkLecBTWqt\"]",
+      "time_created": 1796395291110
+    },
+    {
+      "id": "vul_703bee96126e947ec7c5129130c5",
+      "title": "Локальное включение файла (LFI) в модуле fi",
+      "severity": "high",
+      "cwe_id": "CWE-98",
+      "cvss": "8.8",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/fi/",
+      "evidence_request_ids": "[\"req_2417cb0a9001myjjUdbEMSx2fw\"]",
+      "time_created": 1796395291110
+    },
+    {
+      "id": "vul_4d85cf6007647b4c38a3ab140b6a",
+      "title": "Загрузка исполняемого PHP-файла и его выполнение (DVWA upload)",
+      "severity": "high",
+      "cwe_id": "CWE-434",
+      "cvss": "9.8",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/upload/",
+      "evidence_request_ids": "[\"req_2417cb0bb001ndDQRsa9f9OXwW\"]",
+      "time_created": 1796395291110
+    },
+    {
+      "id": "vul_c672ec14b4d691094ff4669525b0",
+      "title": "SQL-инъекция через сохранённый в сессии id (DVWA sqli, high)",
+      "severity": "high",
+      "cwe_id": "CWE-89",
+      "cvss": "9.8",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/sqli/",
+      "evidence_request_ids": "[\"req_2417cb0e0001AawelX5RDcPJHL\"]",
+      "time_created": 1796395291110
+    },
+    {
+      "id": "vul_cf72bb157e02207998e1ebaa7826",
+      "title": "Слепая SQL-инъекция через cookie id (DVWA sqli_blind, high)",
+      "severity": "high",
+      "cwe_id": "CWE-89",
+      "cvss": "8.8",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/sqli_blind/",
+      "evidence_request_ids": "[\"req_d4979997fd41acdccdb2be78\"]",
+      "time_created": 1796395291110
+    },
+    {
+      "id": "vul_e83162516345e366aa61c906bf09",
+      "title": "Отражённый XSS в параметре name (DVWA xss_r)",
+      "severity": "medium",
+      "cwe_id": "CWE-79",
+      "cvss": "6.1",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/xss_r/",
+      "evidence_request_ids": "[\"req_65e410abf2f0d3564de15047\"]",
+      "time_created": 1796395291110
+    },
+    {
+      "id": "vul_1a7954a474e9cad7716e809d4244",
+      "title": "Хранимый XSS в гостевой книге (DVWA xss_s)",
+      "severity": "medium",
+      "cwe_id": "CWE-79",
+      "cvss": "6.1",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/xss_s/",
+      "evidence_request_ids": "[\"req_1beb9b5724325d36ab688c01\"]",
+      "time_created": 1796395291110
+    },
+    {
+      "id": "vul_257ac54b58bf8942761ce7f6fd35",
+      "title": "Обход CSP 'self' через JSONP-эндпоинт (DVWA csp, high)",
+      "severity": "medium",
+      "cwe_id": "CWE-79",
+      "cvss": "6.1",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/csp/source/jsonp.php",
+      "evidence_request_ids": "[\"req_2417cb107001g8iGBtudQqldZ7\"]",
+      "time_created": 1796395291110
+    },
+    {
+      "id": "vul_937fe65dae1fffed3d866c0eb53b",
+      "title": "Предсказуемый идентификатор сессии md5(счётчик) (DVWA weak_id, high)",
+      "severity": "low",
+      "cwe_id": "CWE-330",
+      "cvss": "3.7",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/weak_id/",
+      "evidence_request_ids": "[\"req_8b8691f21a02a4951ef1d34f\"]",
+      "time_created": 1796395291110
+    },
+    {
+      "id": "vul_5de4f7f2734b4a2aecf6cb3db5ce",
+      "title": "Вычислимый токен вместо секретной фразы (DVWA javascript)",
+      "severity": "low",
+      "cwe_id": "CWE-602",
+      "cvss": "3.7",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/javascript/",
+      "evidence_request_ids": "[\"req_24181697c001AUSvOIXOY5jBJC\"]",
+      "time_created": 1796395346601
+    }
+  ]
+}

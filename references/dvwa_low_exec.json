@@ -1,0 +1,69 @@
+{
+  "target": "http://194.247.183.45:8081",
+  "level": "low",
+  "session": "ses_dbecb5db7ffeGXIEBRnKmfewU4",
+  "checked_at": "2026-12-04T13:57:15Z",
+  "login": true,
+  "modules": [
+    {
+      "module": "exec",
+      "injection": true,
+      "baseline_clean": true
+    },
+    {
+      "module": "captcha",
+      "checked": false,
+      "reason": "reCAPTCHA keys are empty in config/config.inc.php"
+    }
+  ],
+  "findings": [
+    {
+      "id": "command_injection",
+      "title": "Внедрение команд ОС в модуле exec",
+      "severity": "high",
+      "cwe": "CWE-78",
+      "cvss": 9.8,
+      "endpoint": "/vulnerabilities/exec/",
+      "note": "Параметр ip=127.0.0.1;id выполнил id: uid=33(www-data).",
+      "description": "Поле ping подставляет пользовательский ввод в shell без экранирования. Разделитель ';' позволяет выполнить произвольную команду от www-data.",
+      "evidence": {
+        "request_id": "req_24158645c001PlpHpCeQFjNn3I",
+        "path": "/vulnerabilities/exec/",
+        "method": "POST",
+        "url": "http://194.247.183.45:8081/vulnerabilities/exec/",
+        "status": 200,
+        "bytes": 4653,
+        "marker_hits": [
+          "uid=33(www-data)"
+        ],
+        "ingest_http": 202
+      },
+      "steps": [
+        "Открыть /vulnerabilities/exec/",
+        "Ввести ip=127.0.0.1;id",
+        "Нажать Submit",
+        "В ответе появляется вывод команды id"
+      ]
+    }
+  ],
+  "registration": [
+    {
+      "title": "Внедрение команд ОС в модуле exec",
+      "description": "Поле ping подставляет пользовательский ввод в shell без экранирования. Разделитель ';' позволяет выполнить произвольную команду от www-data.",
+      "severity": "high",
+      "cvss_score": 9.8,
+      "cwe_id": "CWE-78",
+      "endpoint": "/vulnerabilities/exec/",
+      "poc": "Запрос POST http://194.247.183.45:8081/vulnerabilities/exec/; улика req_24158645c001PlpHpCeQFjNn3I",
+      "evidence_request_ids": [
+        "req_24158645c001PlpHpCeQFjNn3I"
+      ],
+      "steps_to_reproduce": [
+        "Открыть /vulnerabilities/exec/",
+        "Ввести ip=127.0.0.1;id",
+        "Нажать Submit",
+        "В ответе появляется вывод команды id"
+      ]
+    }
+  ]
+}

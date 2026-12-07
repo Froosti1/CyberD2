@@ -1,0 +1,153 @@
+{
+  "expected": 13,
+  "registered": 13,
+  "covered": 13,
+  "missing": [],
+  "extra": [],
+  "bad_evidence": [],
+  "findings": [
+    {
+      "id": "vul_2413569dc001lJOPnzaBvGfIWP",
+      "title": "Подбор пароля без блокировки и задержки (DVWA brute)",
+      "severity": "medium",
+      "cwe_id": "CWE-307",
+      "cvss": null,
+      "status": "draft",
+      "endpoint": "/vulnerabilities/brute/",
+      "evidence_request_ids": "[\"req_2410c5c0f001QylZNF4fB04JKV\"]",
+      "time_created": 1796390349277
+    },
+    {
+      "id": "vul_9e36fc35bc2be1fd5042cc45abfd",
+      "title": "Внедрение команд ОС в модуле exec",
+      "severity": "high",
+      "cwe_id": "CWE-78",
+      "cvss": "9.8",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/exec/",
+      "evidence_request_ids": "[\"req_2410c5be9001fZJYDjWtHYW5j2\"]",
+      "time_created": 1796390608499
+    },
+    {
+      "id": "vul_b926e25242d40daeb20dc51f6593",
+      "title": "CSRF: смена пароля без токена (DVWA CSRF)",
+      "severity": "medium",
+      "cwe_id": "CWE-352",
+      "cvss": "6.5",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/csrf/",
+      "evidence_request_ids": "[\"req_2410c5bd6001yxaBBg0i6ahyVV\"]",
+      "time_created": 1796390608499
+    },
+    {
+      "id": "vul_705b3db7cda0a0d98eafbc4e92f9",
+      "title": "Локальное включение файла (LFI) в модуле fi",
+      "severity": "high",
+      "cwe_id": "CWE-98",
+      "cvss": "8.8",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/fi/",
+      "evidence_request_ids": "[\"req_2410c5bb9001vfTfmgUgF322RA\"]",
+      "time_created": 1796390608499
+    },
+    {
+      "id": "vul_34229166b8c09affa5cf4d584d73",
+      "title": "Загрузка исполняемого PHP-файла и его выполнение (DVWA upload)",
+      "severity": "high",
+      "cwe_id": "CWE-434",
+      "cvss": "9.8",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/upload/",
+      "evidence_request_ids": "[\"req_2410c5c1f001CR6rC5OUTyYuwp\"]",
+      "time_created": 1796390608499
+    },
+    {
+      "id": "vul_419dab2f27549cf9fa04ac5674aa",
+      "title": "SQL-инъекция с извлечением хешей паролей (DVWA sqli)",
+      "severity": "high",
+      "cwe_id": "CWE-89",
+      "cvss": "9.8",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/sqli/",
+      "evidence_request_ids": "[\"req_2410c5c72001IOiQ2PPZeZ8qe6\"]",
+      "time_created": 1796390608499
+    },
+    {
+      "id": "vul_e59f3fbcd4b996ed85da0a6da888",
+      "title": "Слепая SQL-инъекция (boolean-based) в sqli_blind",
+      "severity": "high",
+      "cwe_id": "CWE-89",
+      "cvss": "8.8",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/sqli_blind/",
+      "evidence_request_ids": "[\"req_2411200b6001vateC3FdjESULP\"]",
+      "time_created": 1796390608499
+    },
+    {
+      "id": "vul_1a9fbe4e20d32d77b24cd02f50d8",
+      "title": "Отражённый XSS в параметре name (DVWA xss_r)",
+      "severity": "medium",
+      "cwe_id": "CWE-79",
+      "cvss": "6.1",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/xss_r/",
+      "evidence_request_ids": "[\"req_24111e25f001SiBEJGiKrxuVzz\"]",
+      "time_created": 1796390608499
+    },
+    {
+      "id": "vul_8a0924bf2b922b1a2c6004debc57",
+      "title": "Хранимый XSS в гостевой книге (DVWA xss_s)",
+      "severity": "medium",
+      "cwe_id": "CWE-79",
+      "cvss": "6.1",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/xss_s/",
+      "evidence_request_ids": "[\"req_24111c622001NCyMdqTQjKAiVv\"]",
+      "time_created": 1796390608499
+    },
+    {
+      "id": "vul_eb2277120e9ad4a31dd761c57407",
+      "title": "DOM XSS через параметр default (DVWA xss_d)",
+      "severity": "medium",
+      "cwe_id": "CWE-79",
+      "cvss": "6.1",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/xss_d/",
+      "evidence_request_ids": "[\"req_2410e6c54001Klk80RAiC4MZJI\"]",
+      "time_created": 1796390608499
+    },
+    {
+      "id": "vul_079c80abc4df44c1c7544d005ff7",
+      "title": "Слабая Content-Security-Policy: разрешены внешние домены",
+      "severity": "low",
+      "cwe_id": "CWE-693",
+      "cvss": "3.7",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/csp/",
+      "evidence_request_ids": "[\"req_2410e6c6e001kjm0gzCsJDlMnS\"]",
+      "time_created": 1796390608499
+    },
+    {
+      "id": "vul_fff5343ba9e227543f9e3fc2afa4",
+      "title": "Обход клиентской валидации через параметр success (DVWA javascript)",
+      "severity": "low",
+      "cwe_id": "CWE-602",
+      "cvss": "3.7",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/javascript/",
+      "evidence_request_ids": "[\"req_2410e6c89001E5DpFOj5MdyqWY\"]",
+      "time_created": 1796390608499
+    },
+    {
+      "id": "vul_8c394a8bdf629c169c388f778a3d",
+      "title": "Предсказуемый идентификатор сессии (DVWA weak_id)",
+      "severity": "medium",
+      "cwe_id": "CWE-330",
+      "cvss": "5.3",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/weak_id/",
+      "evidence_request_ids": "[\"req_2410fd81e001VCdNN5V59ZxeRp\"]",
+      "time_created": 1796390608499
+    }
+  ]
+}

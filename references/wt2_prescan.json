@@ -1,0 +1,287 @@
+{
+  "target": "https://wondertech.ua",
+  "host": "wondertech.ua",
+  "checked_at": "2026-12-04T11:06:22Z",
+  "observed": {
+    "home": {
+      "status": 200,
+      "bytes": 224603
+    },
+    "server": "cloudflare",
+    "http_redirect": {
+      "status": 200,
+      "location": ""
+    },
+    "security_headers_present": [],
+    "security_headers_missing": [
+      "strict-transport-security",
+      "content-security-policy",
+      "x-frame-options",
+      "x-content-type-options",
+      "referrer-policy",
+      "permissions-policy"
+    ],
+    "tls": {
+      "tls1.0": {
+        "accepted": true,
+        "protocol": "TLSv1.0",
+        "cipher": "ECDHE-ECDSA-AES128-SHA",
+        "verify": "0"
+      },
+      "tls1.1": {
+        "accepted": true,
+        "protocol": "TLSv1.0",
+        "cipher": "ECDHE-ECDSA-AES128-SHA",
+        "verify": "0"
+      },
+      "tls1.2": {
+        "accepted": true,
+        "protocol": "TLSv1.2",
+        "cipher": "ECDHE-ECDSA-CHACHA20-POLY1305",
+        "verify": "0"
+      },
+      "tls1.3": {
+        "accepted": true,
+        "protocol": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "verify": "0"
+      }
+    },
+    "cert": {
+      "subject": "CN = wondertech.ua",
+      "issuer": "C = US, O = Google Trust Services, CN = WE1",
+      "not_before": "Nov 19 03:28:29 2026 GMT",
+      "not_after": "Feb 17 04:28:11 2027 GMT",
+      "san": [
+        "wondertech.ua",
+        "*.wondertech.ua"
+      ]
+    },
+    "paths": [
+      {
+        "path": ".git/config",
+        "status": 404,
+        "bytes": 45792
+      },
+      {
+        "path": ".env",
+        "status": 404,
+        "bytes": 45785
+      },
+      {
+        "path": "backup.zip",
+        "status": 404,
+        "bytes": 45791
+      },
+      {
+        "path": "admin",
+        "status": 404,
+        "bytes": 45786
+      },
+      {
+        "path": "login",
+        "status": 200,
+        "bytes": 73250
+      },
+      {
+        "path": "robots.txt",
+        "status": 200,
+        "bytes": 1795
+      },
+      {
+        "path": "sitemap.xml",
+        "status": 200,
+        "bytes": 177708
+      },
+      {
+        "path": "server-status",
+        "status": 403,
+        "bytes": 278
+      },
+      {
+        "path": ".well-known/security.txt",
+        "status": 404,
+        "bytes": 45805
+      },
+      {
+        "path": "web.config",
+        "status": 404,
+        "bytes": 45791
+      },
+      {
+        "path": "phpinfo.php",
+        "status": 404,
+        "bytes": 45792
+      },
+      {
+        "path": "debug",
+        "status": 404,
+        "bytes": 45786
+      }
+    ],
+    "methods": {
+      "OPTIONS": 200,
+      "TRACE": 405,
+      "PUT": 200,
+      "DELETE": 200
+    },
+    "host_spoof": {
+      "status": 403,
+      "bytes": 553
+    },
+    "forms": 3,
+    "inputs": 23,
+    "external_hosts": [
+      "ajax.googleapis.com",
+      "analytics.tiktok.com",
+      "apis.google.com",
+      "apps.elfsight.com",
+      "connect.facebook.net",
+      "esputnik.com",
+      "g.page",
+      "google-analytics.com",
+      "leadbooster-chat.pipedrive.com",
+      "pop-ups.sendpulse.com",
+      "schema.org",
+      "static.elfsight.com",
+      "statics.esputnik.com",
+      "t.me",
+      "wondertech.ua",
+      "www.facebook.com",
+      "www.googletagmanager.com",
+      "www.instagram.com",
+      "www.tiktok.com",
+      "www.w3.org",
+      "www.youtube.com",
+      "youtube.com"
+    ],
+    "external_scripts_without_sri": [
+      "https://wondertech.ua/components/com_jshopping/js/daydeal.js?bb68a9",
+      "https://wondertech.ua/modules/mod_jshopping_compare/assets/js/compare_ajax.js?bb68a9",
+      "https://wondertech.ua/modules/mod_jshopping_cart_wl_ajax/assets/js/ajax.js?bb68a9",
+      "https://wondertech.ua/components/com_jshopping/js/functions.js?bb68a9",
+      "https://wondertech.ua/media/mod_jshopping_searchajax/js/script.js",
+      "https://www.googletagmanager.com/gtag/js?id=G-C8R50T0QGB",
+      "https://static.elfsight.com/platform/platform.js"
+    ]
+  },
+  "findings": [
+    {
+      "id": "no_https_redirect",
+      "title": "HTTP не перенаправляет на HTTPS",
+      "severity": "medium",
+      "cwe": "CWE-319",
+      "cvss": 5.3,
+      "evidence_url": "http://wondertech.ua/",
+      "note": "HTTP вернул 200, Location=''",
+      "evidence_kind": "single",
+      "evidence": {
+        "session": "ses_dbf48312affejdEJSDcH2koxNj",
+        "url": "http://wondertech.ua/",
+        "status": 200,
+        "bytes": 224459,
+        "ingest_http": 202,
+        "ids": [
+          "req_240bab5e700148gkOrJn3pTMpT"
+        ],
+        "requests": [
+          [
+            "req_240bab5e700148gkOrJn3pTMpT",
+            "GET",
+            "wondertech.ua",
+            200,
+            224459
+          ]
+        ],
+        "security_headers_present": []
+      }
+    },
+    {
+      "id": "missing_hsts",
+      "title": "Отсутствует HSTS (Strict-Transport-Security)",
+      "severity": "low",
+      "cwe": "CWE-319",
+      "cvss": 3.7,
+      "evidence_url": "https://wondertech.ua/",
+      "note": "Заголовок strict-transport-security отсутствует в ответе",
+      "evidence_kind": "single"
+    },
+    {
+      "id": "missing_headers",
+      "title": "Отсутствуют заголовки защиты (CSP/X-Frame-Options/X-Content-Type-Options)",
+      "severity": "low",
+      "cwe": "CWE-693",
+      "cvss": 3.1,
+      "evidence_url": "https://wondertech.ua/",
+      "note": "Отсутствуют: content-security-policy, permissions-policy, referrer-policy, strict-transport-security, x-content-type-options, x-frame-options",
+      "evidence_kind": "single"
+    },
+    {
+      "id": "legacy_tls",
+      "title": "Принимаются устаревшие версии TLS: tls1.0, tls1.1",
+      "severity": "medium",
+      "cwe": "CWE-327",
+      "cvss": 3.7,
+      "evidence_url": "https://wondertech.ua/",
+      "note": "Handshake прошёл: tls1.0=ECDHE-ECDSA-AES128-SHA; tls1.1=ECDHE-ECDSA-AES128-SHA; cipher(s): ECDHE-ECDSA-AES128-SHA",
+      "evidence_kind": "tls"
+    },
+    {
+      "id": "exposed_login",
+      "title": "Доступен служебный путь /login (200)",
+      "severity": "info",
+      "cwe": "CWE-200",
+      "cvss": 0.0,
+      "evidence_url": "https://wondertech.ua/login",
+      "note": "HTTP 200, 73250 Б",
+      "evidence_kind": "single"
+    },
+    {
+      "id": "exposed_sitemap_xml",
+      "title": "Доступен служебный путь /sitemap.xml (200)",
+      "severity": "info",
+      "cwe": "CWE-200",
+      "cvss": 0.0,
+      "evidence_url": "https://wondertech.ua/sitemap.xml",
+      "note": "HTTP 200, 177708 Б",
+      "evidence_kind": "single"
+    },
+    {
+      "id": "exposed_server-status",
+      "title": "Доступен служебный путь /server-status (403)",
+      "severity": "info",
+      "cwe": "CWE-200",
+      "cvss": 0.0,
+      "evidence_url": "https://wondertech.ua/server-status",
+      "note": "HTTP 403, 278 Б",
+      "evidence_kind": "single"
+    },
+    {
+      "id": "missing_sri",
+      "title": "Внешние скрипты без Subresource Integrity",
+      "severity": "info",
+      "cwe": "CWE-353",
+      "cvss": 0.0,
+      "evidence_url": "https://wondertech.ua/",
+      "note": "Без integrity: https://wondertech.ua/components/com_jshopping/js/daydeal.js?bb68a9, https://wondertech.ua/modules/mod_jshopping_compare/assets/js/compare_ajax.js?bb68a9, https://wondertech.ua/modules/mod_jshopping_cart_wl_ajax/assets/js/ajax.js?bb68a9, https://wondertech.ua/components/com_jshopping/js/functions.js?bb68a9, https://wondertech.ua/media/mod_jshopping_searchajax/js/script.js",
+      "evidence_kind": "single"
+    }
+  ],
+  "registration": [
+    {
+      "title": "HTTP не перенаправляет на HTTPS",
+      "description": "HTTP вернул 200, Location=''. Хост: wondertech.ua.",
+      "severity": "medium",
+      "cvss_score": 5.3,
+      "cwe_id": "CWE-319",
+      "poc": "См. evidence_url: http://wondertech.ua/",
+      "evidence_request_ids": [
+        "req_240bab5e700148gkOrJn3pTMpT"
+      ],
+      "steps_to_reproduce": [
+        "Выполнить запрос http://wondertech.ua/",
+        "Проверить: HTTP вернул 200, Location=''"
+      ]
+    }
+  ]
+}

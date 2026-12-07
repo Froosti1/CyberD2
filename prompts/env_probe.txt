@@ -1,0 +1,6 @@
+Миссия: диагностика окружения.
+
+Выполни ровно одну команду:
+  echo PATH=$PATH; command -v curl; ls -l /root/evid_session; cat /root/scope_allow.txt
+
+В финале дословно приведи весь вывод команды.

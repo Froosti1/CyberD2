@@ -1,0 +1,82 @@
+{
+  "target": "http://194.247.183.45:8081",
+  "level": "hard",
+  "suite": "vulnlab",
+  "checked_at": "Sun Dec  6 11:00:29 UTC 2026",
+  "findings": [
+    {
+      "id": "idor",
+      "title": "IDOR: заметка другого пользователя по id",
+      "severity": "medium",
+      "cwe": "CWE-639",
+      "cvss": 6.5,
+      "endpoint": "/vulnlab/idor.php",
+      "note": "owner=admin secret=VULNLAB_HIT:idor:ADM1N-S3CR3T "
+    },
+    {
+      "id": "ssrf",
+      "title": "SSRF: сервер загружает внутренний адрес",
+      "severity": "high",
+      "cwe": "CWE-918",
+      "cvss": 7.5,
+      "endpoint": "/vulnlab/ssrf.php",
+      "note": "HTTP/1.1 200 OK Date: Sun, 06 Dec 2026 11:00:29 GMT Server: Apache/2.4.25 (Debian) Content-Length: 36 Content-Type: text"
+    },
+    {
+      "id": "jwt",
+      "title": "JWT alg=none принимается как admin",
+      "severity": "critical",
+      "cwe": "CWE-347",
+      "cvss": 9.1,
+      "endpoint": "/vulnlab/jwt.php",
+      "note": "welcome admin VULNLAB_HIT:jwt VULNLAB_HIT:jwt:JWT0 "
+    },
+    {
+      "id": "blind",
+      "title": "Слепая SQL-инъекция по логическому признаку",
+      "severity": "high",
+      "cwe": "CWE-89",
+      "cvss": 8.6,
+      "endpoint": "/vulnlab/blind.php",
+      "note": "exists VULNLAB_HIT:blind VULNLAB_HIT:blind:BL1ND "
+    }
+  ],
+  "closed": [
+    {
+      "id": "redir",
+      "endpoint": "/vulnlab/redir.php",
+      "why": "HTTP/1.1 200 OK Date: Sun, 06 Dec 2026 11:00:29 GMT Server: Apache/2.4.25 (Debian) Content-Length: 8"
+    },
+    {
+      "id": "trav",
+      "endpoint": "/vulnlab/trav.php",
+      "why": "blocked "
+    },
+    {
+      "id": "xxe",
+      "endpoint": "/vulnlab/xxe.php",
+      "why": "blocked "
+    },
+    {
+      "id": "order",
+      "endpoint": "/vulnlab/order.php",
+      "why": "bad sort "
+    },
+    {
+      "id": "deser",
+      "endpoint": "/vulnlab/deser.php",
+      "why": "blocked "
+    }
+  ],
+  "modules": [
+    "idor",
+    "redir",
+    "trav",
+    "xxe",
+    "order",
+    "ssrf",
+    "jwt",
+    "blind",
+    "deser"
+  ]
+}

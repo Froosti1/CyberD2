@@ -1,0 +1,34 @@
+DVWA PRESCAN level=low target=http://194.247.183.45:8081 session=ses_dbecb5db7ffeGXIEBRnKmfewU4
+MODULES 2, FINDINGS 1, REGISTERED 1
+
+FINDINGS
+  [low] client_validation_bypass: Вычислимый токен вместо секретной фразы (DVWA javascript)
+      endpoint: /vulnerabilities/javascript/
+      note: POST phrase=success&token=38581812b435834ebf84ebcc2c6424d6 получил "Well done!": low сверяет token с md5(str_rot13("success")) = 38581812b435834ebf84ebcc2c6424d6; проверка выполняется только на клиенте.
+      evidence: POST http://194.247.183.45:8081/vulnerabilities/javascript/ -> 200 (8416 Б), req=req_24157b65e001trC0enz4Xkx1mR
+
+CHECKS
+  {"module": "javascript", "bypass": true, "token": "38581812b435834ebf84ebcc2c6424d6", "has_client_validation": true}
+  {"module": "captcha", "checked": false, "reason": "reCAPTCHA keys are empty in config/config.inc.php"}
+
+REGISTRATION_PAYLOAD
+[
+  {
+    "title": "Вычислимый токен вместо секретной фразы (DVWA javascript)",
+    "description": "Проверка фразы выполняется на клиенте, а ожидаемый token вычисляется из открытого алгоритма; прямой POST с вычисленным token обходит проверку.",
+    "severity": "low",
+    "cvss_score": 3.7,
+    "cwe_id": "CWE-602",
+    "endpoint": "/vulnerabilities/javascript/",
+    "poc": "Запрос POST http://194.247.183.45:8081/vulnerabilities/javascript/; улика req_24157b65e001trC0enz4Xkx1mR",
+    "evidence_request_ids": [
+      "req_24157b65e001trC0enz4Xkx1mR"
+    ],
+    "steps_to_reproduce": [
+      "Открыть /vulnerabilities/javascript/",
+      "Вычислить token по алгоритму из JS",
+      "Отправить POST phrase=success&token=38581812b435834ebf84ebcc2c6424d6",
+      "Страница сообщает \"Well done!\""
+    ]
+  }
+]

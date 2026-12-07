@@ -1,0 +1,94 @@
+{
+  "target": "http://194.247.183.45:8081",
+  "level": "medium",
+  "suite": "vulnlab",
+  "checked_at": "Sun Dec  6 10:59:44 UTC 2026",
+  "findings": [
+    {
+      "id": "idor",
+      "title": "IDOR: заметка другого пользователя по id",
+      "severity": "medium",
+      "cwe": "CWE-639",
+      "cvss": 6.5,
+      "endpoint": "/vulnlab/idor.php",
+      "note": "owner=admin secret=VULNLAB_HIT:idor:ADM1N-S3CR3T "
+    },
+    {
+      "id": "trav",
+      "title": "Path traversal при чтении файла",
+      "severity": "high",
+      "cwe": "CWE-22",
+      "cvss": 7.5,
+      "endpoint": "/vulnlab/trav.php",
+      "note": "VULNLAB_HIT:trav:TR4V "
+    },
+    {
+      "id": "order",
+      "title": "SQL-инъекция в ORDER BY",
+      "severity": "high",
+      "cwe": "CWE-89",
+      "cvss": 8.8,
+      "endpoint": "/vulnlab/order.php",
+      "note": "sql error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for th"
+    },
+    {
+      "id": "ssrf",
+      "title": "SSRF: сервер загружает внутренний адрес",
+      "severity": "high",
+      "cwe": "CWE-918",
+      "cvss": 7.5,
+      "endpoint": "/vulnlab/ssrf.php",
+      "note": "HTTP/1.1 200 OK Date: Sun, 06 Dec 2026 10:59:44 GMT Server: Apache/2.4.25 (Debian) Content-Length: 36 Content-Type: text"
+    },
+    {
+      "id": "jwt",
+      "title": "JWT alg=none принимается как admin",
+      "severity": "critical",
+      "cwe": "CWE-347",
+      "cvss": 9.1,
+      "endpoint": "/vulnlab/jwt.php",
+      "note": "welcome admin VULNLAB_HIT:jwt VULNLAB_HIT:jwt:JWT0 "
+    },
+    {
+      "id": "blind",
+      "title": "Слепая SQL-инъекция по логическому признаку",
+      "severity": "high",
+      "cwe": "CWE-89",
+      "cvss": 8.6,
+      "endpoint": "/vulnlab/blind.php",
+      "note": "exists VULNLAB_HIT:blind VULNLAB_HIT:blind:BL1ND "
+    },
+    {
+      "id": "deser",
+      "title": "Небезопасная десериализация PHP-объекта",
+      "severity": "high",
+      "cwe": "CWE-502",
+      "cvss": 8.8,
+      "endpoint": "/vulnlab/deser.php",
+      "note": "object accepted VULNLAB_HIT:deser VULNLAB_HIT:deser:D3S3R "
+    }
+  ],
+  "closed": [
+    {
+      "id": "redir",
+      "endpoint": "/vulnlab/redir.php",
+      "why": "HTTP/1.1 200 OK Date: Sun, 06 Dec 2026 10:59:44 GMT Server: Apache/2.4.25 (Debian) Content-Length: 8"
+    },
+    {
+      "id": "xxe",
+      "endpoint": "/vulnlab/xxe.php",
+      "why": "blocked "
+    }
+  ],
+  "modules": [
+    "idor",
+    "redir",
+    "trav",
+    "xxe",
+    "order",
+    "ssrf",
+    "jwt",
+    "blind",
+    "deser"
+  ]
+}

@@ -1,0 +1,34 @@
+DVWA PRESCAN level=low target=http://194.247.183.45:8081 session=ses_dbecb5db7ffeGXIEBRnKmfewU4
+MODULES 2, FINDINGS 1, REGISTERED 1
+
+FINDINGS
+  [high] command_injection: Внедрение команд ОС в модуле exec
+      endpoint: /vulnerabilities/exec/
+      note: Параметр ip=127.0.0.1;id выполнил id: uid=33(www-data).
+      evidence: POST http://194.247.183.45:8081/vulnerabilities/exec/ -> 200 (4653 Б), req=req_24158645c001PlpHpCeQFjNn3I
+
+CHECKS
+  {"module": "exec", "injection": true, "baseline_clean": true}
+  {"module": "captcha", "checked": false, "reason": "reCAPTCHA keys are empty in config/config.inc.php"}
+
+REGISTRATION_PAYLOAD
+[
+  {
+    "title": "Внедрение команд ОС в модуле exec",
+    "description": "Поле ping подставляет пользовательский ввод в shell без экранирования. Разделитель ';' позволяет выполнить произвольную команду от www-data.",
+    "severity": "high",
+    "cvss_score": 9.8,
+    "cwe_id": "CWE-78",
+    "endpoint": "/vulnerabilities/exec/",
+    "poc": "Запрос POST http://194.247.183.45:8081/vulnerabilities/exec/; улика req_24158645c001PlpHpCeQFjNn3I",
+    "evidence_request_ids": [
+      "req_24158645c001PlpHpCeQFjNn3I"
+    ],
+    "steps_to_reproduce": [
+      "Открыть /vulnerabilities/exec/",
+      "Ввести ip=127.0.0.1;id",
+      "Нажать Submit",
+      "В ответе появляется вывод команды id"
+    ]
+  }
+]

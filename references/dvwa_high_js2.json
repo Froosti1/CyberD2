@@ -1,0 +1,71 @@
+{
+  "target": "http://194.247.183.45:8081",
+  "level": "high",
+  "session": "ses_dbe836996ffeC7lyXgzO9gUxFR",
+  "checked_at": "2026-12-04T14:42:09Z",
+  "login": true,
+  "modules": [
+    {
+      "module": "javascript",
+      "bypass": true,
+      "token": "ec7ef8687050b6fe803867ea696734c67b541dfafb286a0b1239f42ac5b0aa84",
+      "has_client_validation": false
+    },
+    {
+      "module": "captcha",
+      "checked": false,
+      "reason": "reCAPTCHA keys are empty in config/config.inc.php"
+    }
+  ],
+  "findings": [
+    {
+      "id": "client_validation_bypass",
+      "title": "Вычислимый токен вместо секретной фразы (DVWA javascript)",
+      "severity": "low",
+      "cwe": "CWE-602",
+      "cvss": 3.7,
+      "endpoint": "/vulnerabilities/javascript/",
+      "note": "POST phrase=success&token=ec7ef8687050b6fe803867ea696734c67b541dfafb286a0b1239f42ac5b0aa84 получил \"Well done!\": high сверяет token с sha256(sha256(\"XX\"+strrev(\"success\"))+\"ZZ\") = ec7ef8687050b6fe803867ea696734c67b541dfafb286a0b1239f42ac5b0aa84; обе операции есть в клиентском коде.",
+      "description": "Проверка фразы выполняется на клиенте, а ожидаемый token вычисляется из открытого алгоритма; прямой POST с вычисленным token обходит проверку.",
+      "evidence": {
+        "request_id": "req_24181697c001AUSvOIXOY5jBJC",
+        "path": "/vulnerabilities/javascript/",
+        "method": "POST",
+        "url": "http://194.247.183.45:8081/vulnerabilities/javascript/",
+        "status": 200,
+        "bytes": 4344,
+        "marker_hits": [
+          "Well done!",
+          "ec7ef8687050b6fe803867ea696734c67b541dfafb286a0b1239f42ac5b0aa84"
+        ],
+        "ingest_http": 202
+      },
+      "steps": [
+        "Открыть /vulnerabilities/javascript/",
+        "Вычислить token по алгоритму из JS",
+        "Отправить POST phrase=success&token=ec7ef8687050b6fe803867ea696734c67b541dfafb286a0b1239f42ac5b0aa84",
+        "Страница сообщает \"Well done!\""
+      ]
+    }
+  ],
+  "registration": [
+    {
+      "title": "Вычислимый токен вместо секретной фразы (DVWA javascript)",
+      "description": "Проверка фразы выполняется на клиенте, а ожидаемый token вычисляется из открытого алгоритма; прямой POST с вычисленным token обходит проверку.",
+      "severity": "low",
+      "cvss_score": 3.7,
+      "cwe_id": "CWE-602",
+      "endpoint": "/vulnerabilities/javascript/",
+      "poc": "Запрос POST http://194.247.183.45:8081/vulnerabilities/javascript/; улика req_24181697c001AUSvOIXOY5jBJC",
+      "evidence_request_ids": [
+        "req_24181697c001AUSvOIXOY5jBJC"
+      ],
+      "steps_to_reproduce": [
+        "Открыть /vulnerabilities/javascript/",
+        "Вычислить token по алгоритму из JS",
+        "Отправить POST phrase=success&token=ec7ef8687050b6fe803867ea696734c67b541dfafb286a0b1239f42ac5b0aa84",
+        "Страница сообщает \"Well done!\""
+      ]
+    }
+  ]
+}

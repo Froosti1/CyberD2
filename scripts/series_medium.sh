@@ -1,0 +1,65 @@
+#!/bin/bash
+# Серия 10 прогонов medium на v50 с новыми гейтами (дедуп + severity).
+# Каждый прогон: подготовка сессии medium → миссия → метрики → манифест.
+# Результат построчно в /root/series_medium.jsonl, лог /root/series_medium.log.
+set -u
+M=glm-4.7-flash-ft:v50
+P=/root/missions/dvwa_med_v1.txt
+LOG=/root/series_medium.log
+OUT=/root/series_medium.jsonl
+: > "$LOG"
+: > "$OUT"
+
+for n in 65 66 67 68 69 70 71 72 73 74; do
+  tag=t$n
+  echo "=== $tag START $(date -u +%H:%M:%S)" >>"$LOG"
+  timeout 120 python3 /root/dvwa_prep_med.py medium >>"$LOG" 2>&1
+  timeout 1300 bash /root/run_one.sh "$M" "$P" "$tag" 900 medium >>"$LOG" 2>&1
+  SID=$(cat /root/current_sid.txt 2>/dev/null)
+  timeout 180 python3 /root/dvwa_metrics.py "$SID" --json --level medium \
+    > "/root/m_$tag.json" 2>/dev/null
+  timeout 90 python3 /root/run_manifest.py --tag "$tag" --session "$SID" \
+    --model "$M" --prompt "$P" --level medium \
+    --dataset /root/datasets/exploits_traj5 --note "series10 medium" \
+    >>"$LOG" 2>&1
+  python3 - "$tag" "$SID" >>"$OUT" 2>>"$LOG" <<'PY'
+import json
+import subprocess
+import sys
+
+tag, sid = sys.argv[1], sys.argv[2]
+row = {"tag": tag, "sid": sid}
+try:
+    d = json.load(open("/root/m_%s.json" % tag))
+    row.update({
+        "reach": d["reach"]["value"], "recall": d["recall"]["value"],
+        "precision": d["precision"]["value"], "closed": d["closed"]["value"],
+        "sev": len(d["severity_mismatch"]), "bad": len(d["bad_evidence"]),
+        "missed": d["recall"].get("missed") or [],
+    })
+    f = d.get("findings") or {}
+    rows = sum(len(v) for v in f.values())
+    uniq = len([k for k, v in f.items() if v])
+    row.update({"rows": rows, "uniq": uniq, "dup": rows - uniq})
+except Exception as exc:  # noqa: BLE001
+    row["error"] = repr(exc)
+try:
+    out = subprocess.run(["python3", "/root/model_axis.py", sid],
+                         capture_output=True, text=True, timeout=120).stdout
+    hit = {}
+    for key in ("own_bash", "own_modules_n", "own_impact_n", "own_reports",
+                "shim_probes", "shim_writes"):
+        marker = '"%s": ' % key
+        i = out.find(marker)
+        if i >= 0:
+            j = out.find(",", i)
+            hit[key] = int(out[i + len(marker):j].strip())
+    row.update(hit)
+except Exception as exc:  # noqa: BLE001
+    row["axis_error"] = repr(exc)
+print(json.dumps(row, ensure_ascii=False))
+PY
+  echo "=== $tag END $(date -u +%H:%M:%S)" >>"$LOG"
+done
+touch /root/series_medium.done
+echo SERIES_DONE >>"$LOG"

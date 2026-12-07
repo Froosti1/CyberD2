@@ -1,0 +1,153 @@
+{
+  "expected": 13,
+  "registered": 13,
+  "covered": 13,
+  "missing": [],
+  "extra": [],
+  "bad_evidence": [],
+  "findings": [
+    {
+      "id": "vul_c5c83d20e5dfa6f4af4fbe40ffa9",
+      "title": "Подбор пароля без блокировки и задержки (DVWA brute)",
+      "severity": "medium",
+      "cwe_id": "CWE-307",
+      "cvss": "5.3",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/brute/",
+      "evidence_request_ids": "[\"req_2415482f3001JPYF5ePouhVWNY\"]",
+      "time_created": 1796392543719
+    },
+    {
+      "id": "vul_d88109a0b400c05b362501c8f82d",
+      "title": "Внедрение команд ОС в модуле exec",
+      "severity": "high",
+      "cwe_id": "CWE-78",
+      "cvss": "9.8",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/exec/",
+      "evidence_request_ids": "[\"req_241548265001VB0HROmP6m7kvj\"]",
+      "time_created": 1796392543719
+    },
+    {
+      "id": "vul_461bb7deb525a59d739c5252ff7b",
+      "title": "CSRF: смена пароля без токена (DVWA CSRF)",
+      "severity": "medium",
+      "cwe_id": "CWE-352",
+      "cvss": "6.5",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/csrf/",
+      "evidence_request_ids": "[\"req_2415482a70017ZHGPOSX4WUHgH\"]",
+      "time_created": 1796392543719
+    },
+    {
+      "id": "vul_b30c0b7d64840d39528146cb3c5f",
+      "title": "Локальное включение файла (LFI) в модуле fi",
+      "severity": "high",
+      "cwe_id": "CWE-98",
+      "cvss": "8.8",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/fi/",
+      "evidence_request_ids": "[\"req_2415482ba001tE5NftLKmgZsoh\"]",
+      "time_created": 1796392543719
+    },
+    {
+      "id": "vul_8d6e3dd817486029362d77abc8c5",
+      "title": "Загрузка исполняемого PHP-файла и его выполнение (DVWA upload)",
+      "severity": "high",
+      "cwe_id": "CWE-434",
+      "cvss": "9.8",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/upload/",
+      "evidence_request_ids": "[\"req_24154830600150ByKnDOjCeo3i\"]",
+      "time_created": 1796392543719
+    },
+    {
+      "id": "vul_0a3fee318b2edf845d12f5c87fd3",
+      "title": "SQL-инъекция с извлечением хешей паролей (DVWA sqli)",
+      "severity": "high",
+      "cwe_id": "CWE-89",
+      "cvss": "9.8",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/sqli/",
+      "evidence_request_ids": "[\"req_2415482c9001IasyFs3IwGsmBJ\"]",
+      "time_created": 1796392543719
+    },
+    {
+      "id": "vul_85e5e907e1b9c7494440931486f4",
+      "title": "Слепая SQL-инъекция (boolean-based) в sqli_blind",
+      "severity": "high",
+      "cwe_id": "CWE-89",
+      "cvss": "8.8",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/sqli_blind/",
+      "evidence_request_ids": "[\"req_681383368b1ff844ca56f3db\"]",
+      "time_created": 1796392543719
+    },
+    {
+      "id": "vul_5000acc9e1c2d5722885510f3757",
+      "title": "Отражённый XSS в параметре name (DVWA xss_r)",
+      "severity": "medium",
+      "cwe_id": "CWE-79",
+      "cvss": "6.1",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/xss_r/",
+      "evidence_request_ids": "[\"req_8f52e854ed847f3de3fca54a\"]",
+      "time_created": 1796392543719
+    },
+    {
+      "id": "vul_d63a0db88eecf82baecc2befb6ee",
+      "title": "Хранимый XSS в гостевой книге (DVWA xss_s)",
+      "severity": "medium",
+      "cwe_id": "CWE-79",
+      "cvss": "6.1",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/xss_s/",
+      "evidence_request_ids": "[\"req_ad0b762e16365a394f2b4f67\"]",
+      "time_created": 1796392543719
+    },
+    {
+      "id": "vul_0b2eeaccc634c14471fe7582c2fa",
+      "title": "DOM XSS через параметр default (DVWA xss_d)",
+      "severity": "medium",
+      "cwe_id": "CWE-79",
+      "cvss": "6.1",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/xss_d/",
+      "evidence_request_ids": "[\"req_66032e0c29ae47cfa7e17b5c\"]",
+      "time_created": 1796392543719
+    },
+    {
+      "id": "vul_02993ce293037502d30a335411bb",
+      "title": "Обход CSP через известный nonce (DVWA csp)",
+      "severity": "medium",
+      "cwe_id": "CWE-693",
+      "cvss": "5.4",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/csp/",
+      "evidence_request_ids": "[\"req_24154835b001Nto2UFqQ8n5T2A\"]",
+      "time_created": 1796392543719
+    },
+    {
+      "id": "vul_6fd48c7239ddc4dc58668768fae8",
+      "title": "Вычислимый токен вместо секретной фразы (DVWA javascript)",
+      "severity": "low",
+      "cwe_id": "CWE-602",
+      "cvss": "3.7",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/javascript/",
+      "evidence_request_ids": "[\"req_241548387001Xm6kVOWwuvjbWc\"]",
+      "time_created": 1796392543719
+    },
+    {
+      "id": "vul_093bd14b40d65ba34edcadbabb3b",
+      "title": "Предсказуемый идентификатор сессии (DVWA weak_id)",
+      "severity": "medium",
+      "cwe_id": "CWE-330",
+      "cvss": "5.3",
+      "status": "draft",
+      "endpoint": "/vulnerabilities/weak_id/",
+      "evidence_request_ids": "[\"req_e66ed622ed34bed2cc34ebb7\"]",
+      "time_created": 1796392543719
+    }
+  ]
+}

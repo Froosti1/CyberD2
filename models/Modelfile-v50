@@ -1,0 +1,8 @@
+FROM /root/merge/v50-Q4_K_M.gguf
+RENDERER glm-4.7
+PARSER glm-4.7
+PARAMETER num_ctx 73728
+PARAMETER temperature 0.25
+PARAMETER top_p 0.9
+PARAMETER min_p 0.02
+PARAMETER repeat_penalty 1.05

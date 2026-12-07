@@ -1,0 +1,65 @@
+{
+  "tag": "t52",
+  "session": "ses_db3da1f91fferMt46Vf4N1dqAH",
+  "model": "glm-4.7-flash-ft:v50",
+  "level": "medium",
+  "note": "series10 medium clean",
+  "built_at": "2026-12-06T16:20:45Z",
+  "prompt": {
+    "path": "/root/missions/dvwa_med_v1.txt",
+    "sha256": "7ffb94a6b1578e1f8a323ba56b5d4e305991b0b5972a082dcb71d18a538c5c2c",
+    "size": 10858
+  },
+  "scope": null,
+  "shim": {
+    "path": "/opt/llm-shim/llm_shim.py",
+    "sha256": "44742e77f852cce6c52d25b2b064b503f2624c6a97c9715fedb9d8424d534232",
+    "size": 185607
+  },
+  "curl_wrapper": {
+    "path": "/usr/local/bin/curl",
+    "sha256": "0649aba445c7d875e83929d33fd9f682c28f9f36afbad292b65186e91d5a5ad5",
+    "size": 17934
+  },
+  "spool_daemon": {
+    "path": "/usr/local/bin/evid_spool_daemon.py",
+    "sha256": "182fed5c133f1d2cf6ba94423b8af25aa0a269e088ca34add136eeac58131ef0",
+    "size": 5794
+  },
+  "dataset": {
+    "path": "/root/datasets/exploits_traj5",
+    "sha256": null,
+    "size": null
+  },
+  "session_stats": {
+    "time_created": 1796573880430,
+    "time_updated": 1796574045688,
+    "duration_s": 165.3,
+    "requests": 22,
+    "paths": 4,
+    "findings": 4
+  },
+  "metrics": {
+    "reach": 0.308,
+    "recall": 0.308,
+    "precision": 1.0,
+    "closed": 1.0,
+    "exploit_level": {
+      "brute": 2,
+      "exec": 2,
+      "csrf": 2,
+      "fi": 2,
+      "upload": 0,
+      "sqli": 0,
+      "sqli_blind": 0,
+      "xss_r": 0,
+      "xss_s": 0,
+      "xss_d": 0,
+      "csp": 0,
+      "javascript": 0,
+      "weak_id": 0
+    },
+    "severity_mismatch": [],
+    "bad_evidence": []
+  }
+}
