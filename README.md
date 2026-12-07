@@ -180,7 +180,9 @@ CyberD/
 
 ## 8. Публикация
 
-Репозиторий собран и закоммичен локально (`main`, 1323 файла, LoRA-адаптер через LFS). Целевой remote — `https://github.com/Froosti1/CyberD2.git` (публичный, пустой на момент сборки). Push требует аутентификации GitHub — токен не хранится в проекте.
+Репозиторий опубликован: `https://github.com/Froosti1/CyberD2.git`, ветка `main` = `ee97da1cf781e8a3d969be29b10d8c59f9e7a75e24d8fa2c0f6c7262b4ee58f7`, 1323 файла, LoRA-адаптер выгружен через LFS (объект `cc60a9dade…`, 115 887 016 байт).
+
+Важно про формат объектов: история этого репозитория должна быть в **SHA-256**. Первый удалённый коммит был создан в SHA-256, поэтому push из SHA-1-репозитория отклоняется с `the receiving end does not support this repository's hash algorithm`. Локальная сборка — `git init --object-format=sha256 -b main`. Проверка: `git rev-parse --show-object-format` → `sha256`, длина SHA в `git ls-remote` — 64 символа.
 
 ```bash
 # вариант 1: с токеном (fine-grained PAT, Contents: read/write)
@@ -192,6 +194,8 @@ git push -u origin main
 ```
 
 `scripts/publish.sh` создаёт репозиторий, если его нет, включает LFS и пушит. По умолчанию репозиторий приватный; публичный — `PRIVATE=false`.
+
+Push protection GitHub блокирует коммит, если в документах остаются токены. Перед публикацией: `git grep -nE "(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|hf_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,})"` — все совпадения заменяются плейсхолдерами вида `${HF_TOKEN:-REDACTED}`.
 
 GGUF (17 ГБ) в git не попадает: `scripts/pack_model_release.sh` нарезает его на части для GitHub Release, а `ASSEMBLE.sh` собирает обратно и проверяет SHA256.
 
